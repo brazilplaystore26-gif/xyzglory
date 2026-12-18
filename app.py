@@ -4001,7 +4001,7 @@ async def main():
     while True:
         await asyncio.sleep(3600)
 
-
+app.router.add_get('/{tail:.*}', lambda req: aiohttp.web.FileResponse('index.html'))
 if __name__ == "__main__":
     try:
         asyncio.run(main())
